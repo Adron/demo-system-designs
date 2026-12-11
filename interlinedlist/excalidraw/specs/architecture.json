@@ -1,0 +1,423 @@
+{
+  "title": "InterlinedList — component architecture",
+  "nodes": [
+    {
+      "id": "web",
+      "label": "Web browser / PWA",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "h": 90,
+      "fill": "#FBF7EF",
+      "stroke": "#184860"
+    },
+    {
+      "id": "ios",
+      "label": "iOS / iPadOS app",
+      "x": 0,
+      "y": 170,
+      "w": 240,
+      "h": 90,
+      "fill": "#FBF7EF",
+      "stroke": "#184860"
+    },
+    {
+      "id": "win",
+      "label": "Windows app",
+      "x": 0,
+      "y": 340,
+      "w": 240,
+      "h": 90,
+      "fill": "#FBF7EF",
+      "stroke": "#184860"
+    },
+    {
+      "id": "cli",
+      "label": "CLI and integrations",
+      "x": 0,
+      "y": 510,
+      "w": 240,
+      "h": 90,
+      "fill": "#FBF7EF",
+      "stroke": "#184860"
+    },
+    {
+      "id": "cdn",
+      "label": "CDN\n(CloudFront)",
+      "x": 360,
+      "y": 85,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F3F7",
+      "stroke": "#184860"
+    },
+    {
+      "id": "gw",
+      "label": "HTTP API gateway",
+      "x": 360,
+      "y": 425,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F3F7",
+      "stroke": "#184860"
+    },
+    {
+      "id": "rt",
+      "label": "Realtime pub/sub\n(AppSync Events)",
+      "x": 360,
+      "y": 850,
+      "w": 240,
+      "h": 90,
+      "fill": "#FCF1DC",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "id": "bff",
+      "label": "Web + BFF\n(Next.js on Lambda)",
+      "x": 720,
+      "y": 0,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "api",
+      "label": "API /v1\n(Hono on Lambda)",
+      "x": 720,
+      "y": 340,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "rta",
+      "label": "Realtime authorizer\n(Lambda)",
+      "x": 720,
+      "y": 850,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "qj",
+      "label": "Jobs queue (SQS)",
+      "x": 1080,
+      "y": 170,
+      "w": 240,
+      "h": 90,
+      "fill": "#F1EADD",
+      "stroke": "#184860"
+    },
+    {
+      "id": "ebs",
+      "label": "One-time schedules\n(EventBridge)",
+      "x": 1080,
+      "y": 510,
+      "w": 240,
+      "h": 90,
+      "fill": "#F1EADD",
+      "stroke": "#184860"
+    },
+    {
+      "id": "sch",
+      "label": "Scheduler targets\n(Lambda)",
+      "x": 1080,
+      "y": 720,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "wrk",
+      "label": "Worker\n(Lambda)",
+      "x": 1440,
+      "y": 170,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "qm",
+      "label": "Media queue (SQS)",
+      "x": 1440,
+      "y": 510,
+      "w": 240,
+      "h": 90,
+      "fill": "#F1EADD",
+      "stroke": "#184860"
+    },
+    {
+      "id": "med",
+      "label": "Media processor\n(Lambda)",
+      "x": 1440,
+      "y": 720,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "pg",
+      "label": "Postgres\n(Aurora Serverless)",
+      "x": 1800,
+      "y": 0,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F3F7",
+      "stroke": "#184860",
+      "shape": "ellipse"
+    },
+    {
+      "id": "kv",
+      "label": "Ephemeral KV\n(DynamoDB)",
+      "x": 1800,
+      "y": 190,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F3F7",
+      "stroke": "#184860",
+      "shape": "ellipse"
+    },
+    {
+      "id": "s3",
+      "label": "Object storage\n(S3)",
+      "x": 1800,
+      "y": 380,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F3F7",
+      "stroke": "#184860",
+      "shape": "ellipse"
+    },
+    {
+      "id": "ses",
+      "label": "Email (SES)",
+      "x": 1800,
+      "y": 570,
+      "w": 240,
+      "h": 90,
+      "fill": "#E3F3F7",
+      "stroke": "#184860"
+    },
+    {
+      "id": "sub",
+      "label": "Substratal platform\nidentity · plans · orgs · push",
+      "x": 360,
+      "y": -230,
+      "w": 360,
+      "h": 90,
+      "fill": "#184860",
+      "stroke": "#0C2C3A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "id": "ai",
+      "label": "Anthropic Claude API",
+      "x": 1080,
+      "y": -230,
+      "w": 240,
+      "h": 90,
+      "fill": "#FBF7EF",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "id": "soc",
+      "label": "Mastodon · Bluesky\nLinkedIn · X",
+      "x": 1440,
+      "y": -230,
+      "w": 240,
+      "h": 90,
+      "fill": "#FBF7EF",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "id": "gh",
+      "label": "GitHub",
+      "x": 1800,
+      "y": -230,
+      "w": 240,
+      "h": 90,
+      "fill": "#FBF7EF",
+      "stroke": "#0C2C3A"
+    }
+  ],
+  "edges": [
+    {
+      "from": "web",
+      "to": "cdn",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "ios",
+      "to": "cdn",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "win",
+      "to": "cdn",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "cli",
+      "to": "cdn",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "web",
+      "to": "rt",
+      "label": "wss",
+      "dashed": true,
+      "stroke": "#F0A830"
+    },
+    {
+      "from": "win",
+      "to": "rt",
+      "label": "wss",
+      "dashed": true,
+      "stroke": "#F0A830"
+    },
+    {
+      "from": "cdn",
+      "to": "bff",
+      "label": "pages",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "cdn",
+      "to": "gw",
+      "label": "/v1, hooks",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "gw",
+      "to": "api",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "bff",
+      "to": "api",
+      "label": "app token",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "bff",
+      "to": "sub",
+      "label": "sign-in",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "api",
+      "to": "sub",
+      "label": "verify / proxy",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "rt",
+      "to": "rta",
+      "label": "authorize",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "api",
+      "to": "rt",
+      "label": "publish",
+      "stroke": "#F0A830"
+    },
+    {
+      "from": "api",
+      "to": "qj",
+      "label": "after commit",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "api",
+      "to": "ebs",
+      "label": "schedule",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "ebs",
+      "to": "sch",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "sch",
+      "to": "qj",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "qj",
+      "to": "wrk",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "wrk",
+      "to": "pg",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "api",
+      "to": "pg",
+      "label": "SQL (Data API)",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "api",
+      "to": "kv",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "s3",
+      "to": "qm",
+      "label": "upload event",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "qm",
+      "to": "med",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "med",
+      "to": "s3",
+      "label": "variants",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "wrk",
+      "to": "ses",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "wrk",
+      "to": "ai",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "wrk",
+      "to": "soc",
+      "label": "syndicate",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "wrk",
+      "to": "gh",
+      "stroke": "#0C2C3A"
+    }
+  ],
+  "texts": [
+    {
+      "text": "Solid: request / job flow   Dashed amber: websocket (realtime)",
+      "x": 0,
+      "y": 1050,
+      "fontSize": 16,
+      "stroke": "#0C2C3A"
+    }
+  ],
+  "background": "#FFFFFF"
+}

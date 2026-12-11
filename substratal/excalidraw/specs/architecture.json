@@ -1,0 +1,412 @@
+{
+  "title": "Substratal: component architecture",
+  "nodes": [
+    {
+      "id": "hubweb",
+      "label": "Hub web PWA\nReact 19 + Vite",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "h": 90,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "hubnative",
+      "label": "Hub native apps\niOS · macOS · Android\nWindows · Linux",
+      "x": 0,
+      "y": 180,
+      "w": 240,
+      "h": 110,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "customer",
+      "label": "Customer applications\n(e.g. InterlinedList)",
+      "x": 0,
+      "y": 380,
+      "w": 240,
+      "h": 90,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "agent",
+      "label": "AI agents\n(MCP clients)",
+      "x": 0,
+      "y": 560,
+      "w": 240,
+      "h": 90,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "stripe",
+      "label": "Stripe",
+      "x": 0,
+      "y": 740,
+      "w": 240,
+      "h": 90,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    },
+    {
+      "id": "cdn",
+      "label": "CDN",
+      "x": 380,
+      "y": 0,
+      "w": 240,
+      "h": 90,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "spa",
+      "label": "Static SPA\n(object storage)",
+      "x": 380,
+      "y": 180,
+      "w": 240,
+      "h": 90,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "bff",
+      "label": "BFF (Go)\nrefresh cookie +\nOps gateway",
+      "x": 380,
+      "y": 380,
+      "w": 240,
+      "h": 110,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "gw",
+      "label": "API gateway\n(HTTP API)",
+      "x": 760,
+      "y": 380,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "queue",
+      "label": "Queue (nudge)",
+      "x": 760,
+      "y": 740,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "sched",
+      "label": "Scheduler",
+      "x": 760,
+      "y": 920,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "api",
+      "label": "API function (Go)\ncore · access · auth",
+      "x": 1140,
+      "y": 180,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "mcp",
+      "label": "MCP function",
+      "x": 1140,
+      "y": 380,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "stripehook",
+      "label": "Billing webhook\nfunction",
+      "x": 1140,
+      "y": 560,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "worker",
+      "label": "Webhook + push\nworker",
+      "x": 1140,
+      "y": 740,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "jobs",
+      "label": "Scheduled jobs",
+      "x": 1140,
+      "y": 920,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "kms",
+      "label": "Key management",
+      "x": 1520,
+      "y": 0,
+      "w": 240,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "pg",
+      "label": "Managed Postgres\n(core + blog schemas)",
+      "x": 1520,
+      "y": 180,
+      "w": 240,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "mail",
+      "label": "Transactional email",
+      "x": 1520,
+      "y": 380,
+      "w": 240,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "obj",
+      "label": "Object storage\nimages · archive · exports",
+      "x": 1520,
+      "y": 920,
+      "w": 240,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "hooks",
+      "label": "Customer webhook\nendpoints",
+      "x": 1900,
+      "y": 740,
+      "w": 240,
+      "h": 90,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    },
+    {
+      "id": "push",
+      "label": "APNs / FCM /\nWeb Push",
+      "x": 1900,
+      "y": 920,
+      "w": 240,
+      "h": 90,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    }
+  ],
+  "edges": [
+    {
+      "from": "hubweb",
+      "to": "cdn",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "cdn",
+      "to": "spa",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "cdn",
+      "to": "bff",
+      "label": "/bff",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "bff",
+      "to": "gw",
+      "label": "HTTPS",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "hubweb",
+      "to": "gw",
+      "label": "Bearer",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "hubnative",
+      "to": "gw",
+      "label": "Bearer",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "customer",
+      "to": "gw",
+      "label": "OAuth+PKCE, REST",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "customer",
+      "to": "hubweb",
+      "label": "/authorize",
+      "stroke": "#137C7A",
+      "dashed": true
+    },
+    {
+      "from": "agent",
+      "to": "gw",
+      "label": "/mcp",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "stripe",
+      "to": "gw",
+      "label": "signed webhook",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "gw",
+      "to": "api",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "gw",
+      "to": "mcp",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "gw",
+      "to": "stripehook",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "api",
+      "to": "pg",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "api",
+      "to": "kms",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "api",
+      "to": "mail",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "stripehook",
+      "to": "pg",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "api",
+      "to": "queue",
+      "label": "after commit",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "queue",
+      "to": "worker",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "sched",
+      "to": "worker",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "sched",
+      "to": "jobs",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "worker",
+      "to": "pg",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "jobs",
+      "to": "pg",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "jobs",
+      "to": "obj",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "worker",
+      "to": "hooks",
+      "label": "signed POST",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "worker",
+      "to": "push",
+      "stroke": "#137C7A"
+    }
+  ],
+  "texts": [
+    {
+      "text": "Clients",
+      "x": 0,
+      "y": -45,
+      "fontSize": 18,
+      "stroke": "#137C7A"
+    },
+    {
+      "text": "Hub edge",
+      "x": 380,
+      "y": -45,
+      "fontSize": 18,
+      "stroke": "#137C7A"
+    },
+    {
+      "text": "Gateway + async",
+      "x": 760,
+      "y": -45,
+      "fontSize": 18,
+      "stroke": "#137C7A"
+    },
+    {
+      "text": "Platform API functions",
+      "x": 1140,
+      "y": -45,
+      "fontSize": 18,
+      "stroke": "#137C7A"
+    },
+    {
+      "text": "Data + services",
+      "x": 1520,
+      "y": -45,
+      "fontSize": 18,
+      "stroke": "#137C7A"
+    },
+    {
+      "text": "External",
+      "x": 1900,
+      "y": -45,
+      "fontSize": 18,
+      "stroke": "#137C7A"
+    }
+  ]
+}

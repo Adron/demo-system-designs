@@ -1,0 +1,351 @@
+{
+  "title": "Substratal: core data model (from migrations/*.sql)",
+  "nodes": [
+    {
+      "id": "organizations",
+      "label": "organizations\n──────────────────────\nid  text PK\nname  text\nstatus  text\ncreated_by  text FK",
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "memberships",
+      "label": "organization_memberships\n────────────────────────\nuser_id  text PK FK\norganization_id  text PK FK\nrole  text\nstatus  text",
+      "x": 420,
+      "y": 0,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "users",
+      "label": "users\n──────────────────────\nid  text PK\nemail  citext\nstatus  text\nemail_verified  boolean\nsignup_application_id  FK\ntest_mode  boolean",
+      "x": 840,
+      "y": 0,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "sessions",
+      "label": "sessions\n──────────────────────\nid  text PK\nuser_id  text FK\namr  text[]\nrevoked_at  timestamptz",
+      "x": 1260,
+      "y": 0,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "devices",
+      "label": "devices\n──────────────────────\nid  text PK\nuser_id  text FK\napplication_id  text FK\nsession_id  text FK\nprovider  text\nstatus  text",
+      "x": 1680,
+      "y": 0,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "tenants",
+      "label": "tenants\n──────────────────────\nid  text PK\nowner_type  text\nowner_user_id  text FK\nowner_organization_id  FK\ntier  text\nstatus  text",
+      "x": 0,
+      "y": 310,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "subscriptions",
+      "label": "subscriptions\n──────────────────────\nid  text PK\nuser_id  text FK\norganization_id  text FK\nplan  text\nstatus  text\nmember_scope  text",
+      "x": 420,
+      "y": 310,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "entitlements",
+      "label": "entitlements\n──────────────────────\nid  text PK\nuser_id  text FK\norganization_id  text FK\napplication_id  text FK\ntenant_id  text FK\nsubscription_id  text FK\nstatus  text\nsource  text\nstarts_at / ends_at\nmember_scope  text",
+      "x": 840,
+      "y": 310,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "ura",
+      "label": "user_role_assignments\n──────────────────────\nuser_id  text PK FK\nrole_id  text PK FK\napplication_id  text\nassigned_by_type  text",
+      "x": 1260,
+      "y": 310,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "roles",
+      "label": "roles\n──────────────────────\nid  text PK\nname  text\nscope  text\npermissions  text[]\nseed  boolean",
+      "x": 1680,
+      "y": 310,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "applications",
+      "label": "applications\n──────────────────────\nid  text PK\nslug  text UK\nlaunch_url  text\nredirect_uris  text[]\nsettings_schema  jsonb\npermissions  jsonb\ndefault_app_role  text\nvisibility  text\naccess_tier  text\nreview_status  text\nself_registered  boolean\nfirst_party  boolean\ntenant_id  text FK",
+      "x": 0,
+      "y": 700,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "app_settings",
+      "label": "app_settings\n──────────────────────\nuser_id  text PK FK\napplication_id  text PK FK\ntenant_id  text FK\noverrides  jsonb",
+      "x": 420,
+      "y": 700,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "notifications",
+      "label": "notifications\n──────────────────────\nid  text PK\nuser_id  text FK\napplication_id  text FK\nsource  text\ncategory  text\npush_status  text\nread_at  timestamptz",
+      "x": 840,
+      "y": 700,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "whsubs",
+      "label": "webhook_subscriptions\n──────────────────────\nid  text PK\nscope  text\ntenant_id  text FK\nurl  text\nevents  text[]\napi_version  text\nstatus  text",
+      "x": 1260,
+      "y": 700,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    },
+    {
+      "id": "whdel",
+      "label": "webhook_deliveries\n──────────────────────\nid  text PK\nsubscription_id  text FK\nevent_id  text FK\nattempt  int\nstatus  text\nnext_retry_at  timestamptz",
+      "x": 1680,
+      "y": 700,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    },
+    {
+      "id": "whevents",
+      "label": "webhook_events\n──────────────────────\nid  text PK\ntype  text\napplication_id  text\npayload  jsonb\ndispatched_at  timestamptz",
+      "x": 1260,
+      "y": 1150,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    }
+  ],
+  "edges": [
+    {
+      "from": "users",
+      "to": "memberships",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "organizations",
+      "to": "memberships",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "users",
+      "to": "sessions",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "users",
+      "to": "tenants",
+      "label": "0..1 : 0..1",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "organizations",
+      "to": "tenants",
+      "label": "0..1 : 0..1",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "tenants",
+      "to": "applications",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "applications",
+      "to": "entitlements",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "users",
+      "to": "entitlements",
+      "label": "0..1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "organizations",
+      "to": "entitlements",
+      "label": "0..1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "subscriptions",
+      "to": "entitlements",
+      "label": "0..1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "users",
+      "to": "subscriptions",
+      "label": "0..1 : 0..1",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "organizations",
+      "to": "subscriptions",
+      "label": "0..1 : 0..1",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "roles",
+      "to": "ura",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "users",
+      "to": "ura",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "users",
+      "to": "app_settings",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "applications",
+      "to": "app_settings",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "tenants",
+      "to": "whsubs",
+      "label": "0..1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "whsubs",
+      "to": "whdel",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "whevents",
+      "to": "whdel",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "users",
+      "to": "devices",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "sessions",
+      "to": "devices",
+      "label": "0..1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "applications",
+      "to": "devices",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "users",
+      "to": "notifications",
+      "label": "1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    },
+    {
+      "from": "applications",
+      "to": "notifications",
+      "label": "0..1 : 0..N",
+      "stroke": "#137C7A",
+      "arrow": "none"
+    }
+  ]
+}

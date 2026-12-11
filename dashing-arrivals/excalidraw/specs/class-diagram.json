@@ -1,0 +1,49 @@
+{
+  "title": "Dashing Arrivals — core TypeScript types",
+  "background": "#ffffff",
+  "nodes": [
+    { "id": "source", "label": "SourceStatus\n──────────────\nagency  string\nok      boolean\ncount   number\nerror?  string", "x": 0, "y": 0, "w": 300, "h": 150, "align": "left", "fontSize": 15, "fill": "#dbeafe", "stroke": "#1e40af" },
+    { "id": "snapshot", "label": "VehicleSnapshot\n──────────────\nvehicles   Vehicle[]\nupdatedAt  number\nsources    SourceStatus[]", "x": 400, "y": 0, "w": 300, "h": 130, "align": "left", "fontSize": 15, "fill": "#1e40af", "stroke": "#0f172a", "textColor": "#ffffff" },
+    { "id": "vehicle", "label": "Vehicle\n──────────────\nid, agency, agencyName\ntype            VehicleType\nrouteId?, routeShortName?\nvehicleNumber?, tripId?\nlat, lon        number\nbearing?, speed?\ntimestamp       number", "x": 800, "y": 0, "w": 320, "h": 230, "align": "left", "fontSize": 15, "fill": "#dbeafe", "stroke": "#1e40af" },
+    { "id": "vtype", "label": "«enum» VehicleType\n──────────────\nbus | train | ferry", "x": 1220, "y": 0, "w": 260, "h": 100, "align": "left", "fontSize": 15, "fill": "#2563eb", "stroke": "#0f172a", "textColor": "#ffffff" },
+
+    { "id": "agencyCfg", "label": "AgencyConfig\n──────────────\ncode, name  string\nobaId?      string\ndefaultType VehicleType\nenabled     boolean", "x": 0, "y": 360, "w": 300, "h": 170, "align": "left", "fontSize": 15, "fill": "#dbeafe", "stroke": "#1e40af" },
+    { "id": "summary", "label": "RouteSummary\n──────────────\nagency, routeId\nshortName, longName?\nmode   VehicleType\ncolor  string", "x": 400, "y": 360, "w": 300, "h": 170, "align": "left", "fontSize": 15, "fill": "#dbeafe", "stroke": "#1e40af" },
+    { "id": "shape", "label": "RouteShape\n──────────────\nrouteId, shortName?\ncolor?  string\npath    MultiLineString\nstops   Stop[]", "x": 800, "y": 360, "w": 320, "h": 170, "align": "left", "fontSize": 15, "fill": "#dbeafe", "stroke": "#1e40af" },
+    { "id": "stop", "label": "Stop\n──────────────\nid, code, name\nlat, lon     number\ndirection?   string\nrouteIds     string[]", "x": 1220, "y": 360, "w": 280, "h": 170, "align": "left", "fontSize": 15, "fill": "#dbeafe", "stroke": "#1e40af" },
+
+    { "id": "alert", "label": "Alert\n──────────────\nid, agency, header\ndescription?, url?\neffect?, severity?\nrouteIds, stopIds  string[]\nactivePeriods AlertPeriod[]", "x": 0, "y": 680, "w": 320, "h": 190, "align": "left", "fontSize": 15, "fill": "#dbeafe", "stroke": "#1e40af" },
+    { "id": "arrival", "label": "Arrival\n──────────────\nrouteId?, routeShortName\nheadsign     string\npredicted    boolean\narrivalTime  number\nscheduledTime number\nmode  VehicleType\nagency?, deviationMs?", "x": 420, "y": 680, "w": 320, "h": 230, "align": "left", "fontSize": 15, "fill": "#dbeafe", "stroke": "#1e40af" },
+    { "id": "stopArr", "label": "StopArrivals\n──────────────\nstopName?, stopCode?\narrivals  Arrival[]", "x": 840, "y": 680, "w": 300, "h": 120, "align": "left", "fontSize": 15, "fill": "#1e40af", "stroke": "#0f172a", "textColor": "#ffffff" },
+    { "id": "favStop", "label": "FavoriteStop\n──────────────\nid, code, name\nlat, lon\ndirection?", "x": 1240, "y": 680, "w": 260, "h": 150, "align": "left", "fontSize": 15, "fill": "#f1f5f9", "stroke": "#64748b" },
+
+    { "id": "period", "label": "AlertPeriod\n──────────────\nstart?  number\nend?    number", "x": 0, "y": 1060, "w": 280, "h": 110, "align": "left", "fontSize": 15, "fill": "#dbeafe", "stroke": "#1e40af" },
+    { "id": "favRoute", "label": "FavoriteRoute\n──────────────\nagency, routeId\nshortName, color", "x": 420, "y": 1060, "w": 300, "h": 110, "align": "left", "fontSize": 15, "fill": "#f1f5f9", "stroke": "#64748b" },
+    { "id": "settings", "label": "AccountSettings\n──────────────\ntheme  ThemeMode | null\nfavoriteRoutes  FavoriteRoute[]\nfavoriteStops   FavoriteStop[]", "x": 840, "y": 1060, "w": 340, "h": 130, "align": "left", "fontSize": 15, "fill": "#1e40af", "stroke": "#0f172a", "textColor": "#ffffff" },
+    { "id": "auth", "label": "AuthSession\n──────────────\naccess_token, refresh_token\nexpires_in, refresh_token_expires_in\nsession_id, user_id\nemail_verified", "x": 1280, "y": 1060, "w": 380, "h": 150, "align": "left", "fontSize": 15, "fill": "#f1f5f9", "stroke": "#64748b" },
+
+    { "id": "selRoute", "label": "SelectedRoute (store)\n──────────────\nagency, routeId\nshortName, color", "x": 0, "y": 1340, "w": 300, "h": 110, "align": "left", "fontSize": 15, "fill": "#f1f5f9", "stroke": "#64748b" },
+    { "id": "popular", "label": "PopularRoute\n──────────────\n(FavoriteRoute fields)\ncount  number", "x": 420, "y": 1340, "w": 300, "h": 110, "align": "left", "fontSize": 15, "fill": "#f1f5f9", "stroke": "#64748b" },
+    { "id": "user", "label": "AccountUser\n──────────────\nid, email\ndisplayName  string | null\nemailVerified boolean", "x": 1280, "y": 1340, "w": 320, "h": 130, "align": "left", "fontSize": 15, "fill": "#f1f5f9", "stroke": "#64748b" }
+  ],
+  "edges": [
+    { "from": "snapshot", "to": "source", "label": "1..*" },
+    { "from": "snapshot", "to": "vehicle", "label": "0..*" },
+    { "from": "vehicle", "to": "vtype", "label": "type" },
+    { "from": "agencyCfg", "to": "summary", "label": "agency code", "dashed": true },
+    { "from": "shape", "to": "stop", "label": "0..*" },
+    { "from": "stopArr", "to": "arrival", "label": "0..*" },
+    { "from": "stopArr", "to": "stop", "label": "for", "dashed": true },
+    { "from": "alert", "to": "period", "label": "1..*" },
+    { "from": "alert", "to": "arrival", "label": "matched by routeId", "dashed": true },
+    { "from": "favStop", "to": "stop", "label": "subset of", "dashed": true },
+    { "from": "settings", "to": "favRoute", "label": "0..5" },
+    { "from": "settings", "to": "favStop", "label": "0..20" },
+    { "from": "popular", "to": "favRoute", "label": "extends" },
+    { "from": "selRoute", "to": "favRoute", "label": "same shape", "dashed": true },
+    { "from": "auth", "to": "user", "label": "user_id" }
+  ],
+  "texts": [
+    { "text": "AgencyConfig.defaultType, RouteSummary.mode and Arrival.mode are also VehicleType (edges omitted for clarity).", "x": 0, "y": 1530, "fontSize": 15, "stroke": "#64748b" }
+  ]
+}

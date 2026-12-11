@@ -1,0 +1,417 @@
+{
+  "title": "Dashing Arrivals — component architecture",
+  "background": "#ffffff",
+  "nodes": [
+    {
+      "id": "tiles",
+      "label": "OpenFreeMap\nvector basemap tiles",
+      "x": -480,
+      "y": 100,
+      "w": 380,
+      "h": 90,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "shapesFile",
+      "label": "Static asset\n/data/route-shapes.json\n(immutable, versioned URL)",
+      "x": -480,
+      "y": 820,
+      "w": 380,
+      "h": 100,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "routesJson",
+      "label": "data/routes.json\n(bundled at build)",
+      "x": 960,
+      "y": -200,
+      "w": 380,
+      "h": 90,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "ui",
+      "label": "React UI (App Router page)\nMapView · TopBar · FilterControls\nArrivalsPanel · AlertsBar\nAccountControls · SignInDialog",
+      "x": -480,
+      "y": 400,
+      "w": 380,
+      "h": 140,
+      "fill": "#1e40af",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "stores",
+      "label": "Zustand stores\nfilters · selectedStop\nselectedRoute · routeShapes\naccount · mapFocus",
+      "x": 0,
+      "y": 700,
+      "w": 380,
+      "h": 130,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "hooks",
+      "label": "Polling hooks\nuseVehicleStream (5 s)\nuseStopArrivals (20 s)\nuseAlerts (60 s)",
+      "x": 0,
+      "y": 220,
+      "w": 380,
+      "h": 130,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "tracker",
+      "label": "AnalyticsTracker\nsendBeacon",
+      "x": 0,
+      "y": 1140,
+      "w": 380,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "hVeh",
+      "label": "GET /api/vehicles",
+      "x": 480,
+      "y": 0,
+      "w": 380,
+      "h": 80,
+      "fill": "#2563eb",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "hStops",
+      "label": "GET /api/stops\nGET /api/stops/[id]/arrivals\nGET /api/routes/shape",
+      "x": 480,
+      "y": 220,
+      "w": 380,
+      "h": 110,
+      "fill": "#2563eb",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "hAlerts",
+      "label": "GET /api/alerts",
+      "x": 480,
+      "y": 420,
+      "w": 380,
+      "h": 80,
+      "fill": "#2563eb",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "hAuth",
+      "label": "/api/auth/*\nPATCH /api/account/settings",
+      "x": 480,
+      "y": 600,
+      "w": 380,
+      "h": 90,
+      "fill": "#2563eb",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "hPop",
+      "label": "GET /api/popular-routes",
+      "x": 480,
+      "y": 960,
+      "w": 380,
+      "h": 80,
+      "fill": "#2563eb",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "hAn",
+      "label": "/api/analytics/track\n/api/analytics/stats",
+      "x": 480,
+      "y": 1140,
+      "w": 380,
+      "h": 90,
+      "fill": "#2563eb",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "hWh",
+      "label": "POST /api/substratal/webhook",
+      "x": 480,
+      "y": 780,
+      "w": 380,
+      "h": 80,
+      "fill": "#2563eb",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "lSnap",
+      "label": "lib/cache → lib/vehicles\nGTFS-RT decode + normalize\nlib/wsf (ferries)\nsnapshot also kept in Redis",
+      "x": 960,
+      "y": 0,
+      "w": 380,
+      "h": 130,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "lOba",
+      "label": "lib/oba\nOneBusAway REST client",
+      "x": 960,
+      "y": 220,
+      "w": 380,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "lAlerts",
+      "label": "lib/alerts\n60 s TTL + last-good",
+      "x": 960,
+      "y": 420,
+      "w": 380,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "lSess",
+      "label": "lib/session + lib/substratal\nHttpOnly token cookies",
+      "x": 960,
+      "y": 600,
+      "w": 380,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "lPop",
+      "label": "lib/popularRoutes\nhashed per-account tally",
+      "x": 960,
+      "y": 960,
+      "w": 380,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "lAn",
+      "label": "lib/analytics\ncounters + HyperLogLog",
+      "x": 960,
+      "y": 1140,
+      "w": 380,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "lWh",
+      "label": "lib/webhook\nHMAC-SHA256 verify",
+      "x": 960,
+      "y": 780,
+      "w": 380,
+      "h": 80,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "wsdot",
+      "label": "WSDOT Ferries API\nvessellocations",
+      "x": 1440,
+      "y": -200,
+      "w": 380,
+      "h": 90,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "oba",
+      "label": "OneBusAway Puget Sound\nGTFS-RT .pb + REST (api/where)",
+      "x": 1440,
+      "y": 220,
+      "w": 380,
+      "h": 100,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "sub",
+      "label": "Substratal Apps API\naccounts · MFA · app settings",
+      "x": 1440,
+      "y": 600,
+      "w": 380,
+      "h": 90,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "redis",
+      "label": "Upstash Redis (optional)\nsnapshot · analytics · tally",
+      "x": 1440,
+      "y": 1040,
+      "w": 380,
+      "h": 90,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    }
+  ],
+  "edges": [
+    {
+      "from": "ui",
+      "to": "hooks",
+      "label": "subscribes"
+    },
+    {
+      "from": "ui",
+      "to": "stores",
+      "arrow": "both"
+    },
+    {
+      "from": "ui",
+      "to": "tiles",
+      "label": "style + tiles"
+    },
+    {
+      "from": "hooks",
+      "to": "hVeh",
+      "stroke": "#2563eb"
+    },
+    {
+      "from": "hooks",
+      "to": "hStops",
+      "stroke": "#2563eb"
+    },
+    {
+      "from": "hooks",
+      "to": "hAlerts",
+      "stroke": "#2563eb"
+    },
+    {
+      "from": "stores",
+      "to": "hAuth",
+      "label": "queued",
+      "stroke": "#2563eb"
+    },
+    {
+      "from": "stores",
+      "to": "hPop",
+      "stroke": "#2563eb"
+    },
+    {
+      "from": "tracker",
+      "to": "hAn",
+      "stroke": "#2563eb"
+    },
+    {
+      "from": "hVeh",
+      "to": "lSnap"
+    },
+    {
+      "from": "hStops",
+      "to": "lOba"
+    },
+    {
+      "from": "hAlerts",
+      "to": "lAlerts"
+    },
+    {
+      "from": "hAuth",
+      "to": "lSess"
+    },
+    {
+      "from": "hPop",
+      "to": "lPop"
+    },
+    {
+      "from": "hAn",
+      "to": "lAn"
+    },
+    {
+      "from": "hWh",
+      "to": "lWh"
+    },
+    {
+      "from": "lSnap",
+      "to": "routesJson",
+      "label": "route labels"
+    },
+    {
+      "from": "lSnap",
+      "to": "wsdot"
+    },
+    {
+      "from": "lSnap",
+      "to": "oba",
+      "label": "vehicle positions"
+    },
+    {
+      "from": "lOba",
+      "to": "oba"
+    },
+    {
+      "from": "lAlerts",
+      "to": "oba",
+      "label": "alerts .pb"
+    },
+    {
+      "from": "lSess",
+      "to": "sub"
+    },
+    {
+      "from": "lPop",
+      "to": "redis"
+    },
+    {
+      "from": "lAn",
+      "to": "redis"
+    },
+    {
+      "from": "stores",
+      "to": "shapesFile",
+      "label": "fetch once",
+      "dashed": true
+    },
+    {
+      "from": "lWh",
+      "to": "lPop",
+      "label": "access.revoked → forget"
+    },
+    {
+      "from": "sub",
+      "to": "lWh",
+      "label": "signed webhook",
+      "dashed": true
+    }
+  ]
+}

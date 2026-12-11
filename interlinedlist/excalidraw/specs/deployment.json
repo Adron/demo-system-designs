@@ -1,0 +1,466 @@
+{
+  "title": "InterlinedList — deployment",
+  "nodes": [
+    {
+      "id": "z_dev",
+      "label": " ",
+      "x": 0,
+      "y": 0,
+      "w": 300,
+      "h": 640,
+      "fill": "#FBF7EF",
+      "stroke": "#0C2C3A",
+      "fontSize": 16
+    },
+    {
+      "id": "z_aws",
+      "label": " ",
+      "x": 380,
+      "y": 0,
+      "w": 1480,
+      "h": 1000,
+      "fill": "#FFFFFF",
+      "stroke": "#0C2C3A",
+      "fontSize": 16
+    },
+    {
+      "id": "z_ext",
+      "label": " ",
+      "x": 1940,
+      "y": 0,
+      "w": 320,
+      "h": 640,
+      "fill": "#FBF7EF",
+      "stroke": "#0C2C3A",
+      "fontSize": 16
+    },
+    {
+      "id": "z_ci",
+      "label": " ",
+      "x": 0,
+      "y": 740,
+      "w": 300,
+      "h": 260,
+      "fill": "#FBF7EF",
+      "stroke": "#0C2C3A",
+      "fontSize": 16
+    },
+    {
+      "id": "br",
+      "label": "Browser / PWA",
+      "x": 40,
+      "y": 120,
+      "w": 240,
+      "h": 80,
+      "fill": "#FFFFFF",
+      "stroke": "#184860"
+    },
+    {
+      "id": "iph",
+      "label": "iPhone / iPad\n(App Store)",
+      "x": 40,
+      "y": 290,
+      "w": 240,
+      "h": 80,
+      "fill": "#FFFFFF",
+      "stroke": "#184860"
+    },
+    {
+      "id": "pc",
+      "label": "Windows PC\n(MSI installer)",
+      "x": 40,
+      "y": 460,
+      "w": 240,
+      "h": 80,
+      "fill": "#FFFFFF",
+      "stroke": "#184860"
+    },
+    {
+      "id": "gha",
+      "label": "GitHub Actions\nCI + OIDC deploy",
+      "x": 40,
+      "y": 860,
+      "w": 240,
+      "h": 80,
+      "fill": "#FFFFFF",
+      "stroke": "#184860"
+    },
+    {
+      "id": "dns",
+      "label": "DNS (Route 53)",
+      "x": 420,
+      "y": 120,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F3F7",
+      "stroke": "#184860"
+    },
+    {
+      "id": "cf",
+      "label": "CDN (CloudFront)\n+ edge function",
+      "x": 420,
+      "y": 290,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F3F7",
+      "stroke": "#184860"
+    },
+    {
+      "id": "apigw",
+      "label": "HTTP API\n(API Gateway)",
+      "x": 420,
+      "y": 460,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F3F7",
+      "stroke": "#184860"
+    },
+    {
+      "id": "apps",
+      "label": "AppSync Events",
+      "x": 420,
+      "y": 630,
+      "w": 240,
+      "h": 80,
+      "fill": "#FCF1DC",
+      "stroke": "#184860"
+    },
+    {
+      "id": "lweb",
+      "label": "λ web (Next.js)",
+      "x": 760,
+      "y": 120,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "lapi",
+      "label": "λ api (Hono)",
+      "x": 760,
+      "y": 290,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "lrt",
+      "label": "λ rt-auth",
+      "x": 760,
+      "y": 630,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "lwrk",
+      "label": "λ worker",
+      "x": 1100,
+      "y": 290,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "lmed",
+      "label": "λ media",
+      "x": 1100,
+      "y": 630,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "lsch",
+      "label": "λ sched",
+      "x": 1100,
+      "y": 820,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F1EA",
+      "stroke": "#184860"
+    },
+    {
+      "id": "sqs1",
+      "label": "SQS jobs + DLQ",
+      "x": 1100,
+      "y": 120,
+      "w": 240,
+      "h": 80,
+      "fill": "#F1EADD",
+      "stroke": "#184860"
+    },
+    {
+      "id": "sqs2",
+      "label": "SQS media + DLQ",
+      "x": 1100,
+      "y": 460,
+      "w": 240,
+      "h": 80,
+      "fill": "#F1EADD",
+      "stroke": "#184860"
+    },
+    {
+      "id": "evs",
+      "label": "EventBridge\nScheduler",
+      "x": 760,
+      "y": 820,
+      "w": 240,
+      "h": 80,
+      "fill": "#F1EADD",
+      "stroke": "#184860"
+    },
+    {
+      "id": "mc",
+      "label": "MediaConvert",
+      "x": 1440,
+      "y": 630,
+      "w": 240,
+      "h": 80,
+      "fill": "#F1EADD",
+      "stroke": "#184860"
+    },
+    {
+      "id": "ddb",
+      "label": "DynamoDB\n(on-demand, TTL)",
+      "x": 1440,
+      "y": 120,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F3F7",
+      "stroke": "#184860"
+    },
+    {
+      "id": "s3m",
+      "label": "S3 web + media",
+      "x": 1440,
+      "y": 290,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F3F7",
+      "stroke": "#184860"
+    },
+    {
+      "id": "sec",
+      "label": "Secrets Manager\n+ KMS",
+      "x": 1440,
+      "y": 820,
+      "w": 240,
+      "h": 80,
+      "fill": "#E3F3F7",
+      "stroke": "#184860"
+    },
+    {
+      "id": "aur",
+      "label": "Aurora PostgreSQL\n(own schema + roles)\nshared cluster",
+      "x": 1440,
+      "y": 460,
+      "w": 240,
+      "h": 110,
+      "fill": "#184860",
+      "stroke": "#0C2C3A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "id": "subx",
+      "label": "Substratal API + Hub",
+      "x": 1980,
+      "y": 120,
+      "w": 240,
+      "h": 80,
+      "fill": "#184860",
+      "stroke": "#0C2C3A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "id": "third",
+      "label": "Anthropic · social\nnetworks · GitHub",
+      "x": 1980,
+      "y": 290,
+      "w": 240,
+      "h": 80,
+      "fill": "#FFFFFF",
+      "stroke": "#184860"
+    },
+    {
+      "id": "sesx",
+      "label": "SES (shared)",
+      "x": 1980,
+      "y": 460,
+      "w": 240,
+      "h": 80,
+      "fill": "#FFFFFF",
+      "stroke": "#184860"
+    }
+  ],
+  "edges": [
+    {
+      "from": "br",
+      "to": "dns",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "dns",
+      "to": "cf",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "iph",
+      "to": "cf",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "pc",
+      "to": "apigw",
+      "label": "via CDN /v1",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "br",
+      "to": "apps",
+      "label": "wss",
+      "dashed": true,
+      "stroke": "#F0A830"
+    },
+    {
+      "from": "cf",
+      "to": "lweb",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "cf",
+      "to": "apigw",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "apigw",
+      "to": "lapi",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "apps",
+      "to": "lrt",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lapi",
+      "to": "sqs1",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "sqs1",
+      "to": "lwrk",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "s3m",
+      "to": "sqs2",
+      "label": "events",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "sqs2",
+      "to": "lmed",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lmed",
+      "to": "mc",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "evs",
+      "to": "lsch",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lapi",
+      "to": "aur",
+      "label": "Data API",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lwrk",
+      "to": "aur",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lweb",
+      "to": "ddb",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lweb",
+      "to": "subx",
+      "label": "BFF calls",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lwrk",
+      "to": "third",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lwrk",
+      "to": "sesx",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "gha",
+      "to": "lsch",
+      "label": "deploy",
+      "dashed": true,
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "gha",
+      "to": "evs",
+      "label": "terraform apply",
+      "dashed": true,
+      "stroke": "#0C2C3A"
+    }
+  ],
+  "texts": [
+    {
+      "text": "User devices",
+      "x": 20,
+      "y": 24,
+      "fontSize": 20,
+      "stroke": "#0C2C3A"
+    },
+    {
+      "text": "AWS account shared with the Substratal platform (one region)",
+      "x": 400,
+      "y": 24,
+      "fontSize": 20,
+      "stroke": "#0C2C3A"
+    },
+    {
+      "text": "External services",
+      "x": 1960,
+      "y": 24,
+      "fontSize": 20,
+      "stroke": "#0C2C3A"
+    },
+    {
+      "text": "GitHub",
+      "x": 20,
+      "y": 764,
+      "fontSize": 20,
+      "stroke": "#0C2C3A"
+    },
+    {
+      "text": "Environments: local (Postgres in Docker, platform test mode) and prod only. Nothing runs in a VPC.",
+      "x": 380,
+      "y": 1040,
+      "fontSize": 16,
+      "stroke": "#0C2C3A"
+    }
+  ],
+  "background": "#FFFFFF"
+}

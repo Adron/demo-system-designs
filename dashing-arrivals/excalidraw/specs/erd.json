@@ -1,0 +1,262 @@
+{
+  "title": "Dashing Arrivals — logical data model (not database tables)",
+  "background": "#ffffff",
+  "nodes": [
+    {
+      "id": "vehicle",
+      "label": "Vehicle  [GTFS-RT / WSDOT → snapshot]\n──────────────────\nid            string PK\nagency        string FK\nrouteId       string FK\ntripId        string\nvehicleNumber string\nlat, lon      number\nbearing,speed number\ntimestamp     epochMs",
+      "x": 0,
+      "y": 0,
+      "w": 373,
+      "h": 250,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af"
+    },
+    {
+      "id": "agency",
+      "label": "Agency  [lib/agencies.ts]\n──────────────────\ncode         string PK\nobaId        string\nname         string\ndefaultType  enum\nenabled      bool",
+      "x": 500,
+      "y": 0,
+      "w": 320,
+      "h": 190,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#1e40af",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff"
+    },
+    {
+      "id": "alert",
+      "label": "Alert  [GTFS-RT alerts]\n──────────────────\nid           string PK\nagency       string FK\nheader       string\ndescription  string\neffect       string\nseverity     number\nrouteIds[]   FK\nstopIds[]    FK",
+      "x": 1000,
+      "y": 0,
+      "w": 320,
+      "h": 250,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af"
+    },
+    {
+      "id": "period",
+      "label": "AlertPeriod  [embedded]\n──────────────────\nstart  epochMs\nend    epochMs",
+      "x": 1500,
+      "y": 0,
+      "w": 300,
+      "h": 130,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af"
+    },
+    {
+      "id": "shape",
+      "label": "RouteShape  [route-shapes.json]\n──────────────────\nrouteKey   string PK,FK\ngeometry   MultiLineString\nmode       enum\ncolor      hex",
+      "x": 0,
+      "y": 380,
+      "w": 340,
+      "h": 170,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af"
+    },
+    {
+      "id": "route",
+      "label": "Route  [data/routes.json]\n──────────────────\nagency     string PK,FK\nrouteId    string PK\nshortName  string\nlongName   string\ngtfsType   int\ncolor      hex",
+      "x": 500,
+      "y": 380,
+      "w": 320,
+      "h": 210,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#1e40af",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff"
+    },
+    {
+      "id": "stop",
+      "label": "Stop  [OBA REST, live]\n──────────────────\nid         string PK\ncode       string\nname       string\nlat, lon   number\ndirection  string",
+      "x": 1000,
+      "y": 380,
+      "w": 320,
+      "h": 190,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af"
+    },
+    {
+      "id": "popular",
+      "label": "PopularTally  [Redis pop:*]\n──────────────────\nrouteKey   string PK\ncount      int\nuserHash   sha256",
+      "x": 0,
+      "y": 760,
+      "w": 340,
+      "h": 150,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b"
+    },
+    {
+      "id": "favRoute",
+      "label": "FavoriteRoute  [Substratal]\n──────────────────\nagency     string FK\nrouteId    string FK\nshortName  string\ncolor      hex\n(max 5 per account)",
+      "x": 500,
+      "y": 760,
+      "w": 320,
+      "h": 190,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b"
+    },
+    {
+      "id": "favStop",
+      "label": "FavoriteStop  [Substratal]\n──────────────────\nid         string FK\ncode, name string\nlat, lon   number\n(max 20 per account)",
+      "x": 1000,
+      "y": 760,
+      "w": 320,
+      "h": 170,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b"
+    },
+    {
+      "id": "arrival",
+      "label": "Arrival  [OBA REST, live]\n──────────────────\nstopId         FK\nrouteId        FK\nheadsign       string\npredicted      bool\narrivalTime    epochMs\nscheduledTime  epochMs\ndeviationMs    number",
+      "x": 1500,
+      "y": 660,
+      "w": 320,
+      "h": 230,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af"
+    },
+    {
+      "id": "account",
+      "label": "Account  [Substratal]\n──────────────────\nuserId         string PK\nemail          string\ndisplayName    string\nemailVerified  bool",
+      "x": 500,
+      "y": 1100,
+      "w": 320,
+      "h": 170,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b"
+    },
+    {
+      "id": "settings",
+      "label": "AccountSettings  [Substratal app settings]\n──────────────────\nuserId  string PK,FK\ntheme   light|dark|system",
+      "x": 1000,
+      "y": 1100,
+      "w": 418,
+      "h": 130,
+      "align": "left",
+      "fontSize": 15,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b"
+    }
+  ],
+  "edges": [
+    {
+      "from": "agency",
+      "to": "vehicle",
+      "label": "1 — 0..*"
+    },
+    {
+      "from": "agency",
+      "to": "route",
+      "label": "1 — 0..*"
+    },
+    {
+      "from": "agency",
+      "to": "alert",
+      "label": "1 — 0..*"
+    },
+    {
+      "from": "alert",
+      "to": "period",
+      "label": "1 — 1..*"
+    },
+    {
+      "from": "alert",
+      "to": "stop",
+      "label": "0..* — 0..*",
+      "dashed": true
+    },
+    {
+      "from": "alert",
+      "to": "route",
+      "label": "0..* — 0..*",
+      "dashed": true
+    },
+    {
+      "from": "route",
+      "to": "vehicle",
+      "label": "0..1 — 0..*"
+    },
+    {
+      "from": "route",
+      "to": "shape",
+      "label": "1 — 0..1"
+    },
+    {
+      "from": "route",
+      "to": "stop",
+      "label": "0..* — 0..*"
+    },
+    {
+      "from": "stop",
+      "to": "arrival",
+      "label": "1 — 0..*"
+    },
+    {
+      "from": "route",
+      "to": "arrival",
+      "label": "1 — 0..*"
+    },
+    {
+      "from": "route",
+      "to": "popular",
+      "label": "1 — 0..1"
+    },
+    {
+      "from": "favRoute",
+      "to": "route",
+      "label": "0..* — 1"
+    },
+    {
+      "from": "favStop",
+      "to": "stop",
+      "label": "0..* — 1"
+    },
+    {
+      "from": "account",
+      "to": "settings",
+      "label": "1 — 1"
+    },
+    {
+      "from": "settings",
+      "to": "favRoute",
+      "label": "1 — 0..5"
+    },
+    {
+      "from": "settings",
+      "to": "favStop",
+      "label": "1 — 0..20"
+    }
+  ],
+  "texts": [
+    {
+      "text": "Legend: dark blue = static config/data in the repo · light blue = live upstream data · grey = account / KV state",
+      "x": 0,
+      "y": 1320,
+      "fontSize": 15,
+      "stroke": "#64748b"
+    }
+  ]
+}

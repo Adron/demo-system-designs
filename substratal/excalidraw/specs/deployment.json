@@ -1,0 +1,504 @@
+{
+  "title": "Substratal: deployment",
+  "nodes": [
+    {
+      "id": "g-devices",
+      "label": " ",
+      "x": -40,
+      "y": -20,
+      "w": 320,
+      "h": 420,
+      "stroke": "#E0457B",
+      "fill": "transparent"
+    },
+    {
+      "id": "g-cust",
+      "label": " ",
+      "x": -40,
+      "y": 480,
+      "w": 320,
+      "h": 420,
+      "stroke": "#E0457B",
+      "fill": "transparent"
+    },
+    {
+      "id": "g-web",
+      "label": " ",
+      "x": 340,
+      "y": -20,
+      "w": 300,
+      "h": 620,
+      "stroke": "#8DBF2E",
+      "fill": "transparent"
+    },
+    {
+      "id": "g-api",
+      "label": " ",
+      "x": 720,
+      "y": -20,
+      "w": 1460,
+      "h": 1180,
+      "stroke": "#3D3BB8",
+      "fill": "transparent"
+    },
+    {
+      "id": "g-third",
+      "label": " ",
+      "x": 2260,
+      "y": -20,
+      "w": 320,
+      "h": 420,
+      "stroke": "#C9A26A",
+      "fill": "transparent"
+    },
+    {
+      "id": "g-pages",
+      "label": " ",
+      "x": 2260,
+      "y": 480,
+      "w": 320,
+      "h": 240,
+      "stroke": "#137C7A",
+      "fill": "transparent"
+    },
+    {
+      "id": "browser",
+      "label": "Browser / PWA",
+      "x": 0,
+      "y": 60,
+      "w": 240,
+      "h": 90,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "native",
+      "label": "Native Hub apps",
+      "x": 0,
+      "y": 240,
+      "w": 240,
+      "h": 90,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "custapp",
+      "label": "Customer application",
+      "x": 0,
+      "y": 560,
+      "w": 240,
+      "h": 90,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "custhook",
+      "label": "Webhook receiver",
+      "x": 0,
+      "y": 740,
+      "w": 240,
+      "h": 90,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "cf",
+      "label": "CloudFront\nhub.substratalapps.com",
+      "x": 380,
+      "y": 60,
+      "w": 240,
+      "h": 90,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "s3web",
+      "label": "S3: SPA build",
+      "x": 380,
+      "y": 240,
+      "w": 240,
+      "h": 90,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "bff",
+      "label": "Lambda: BFF\n(function URL)",
+      "x": 380,
+      "y": 420,
+      "w": 240,
+      "h": 90,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "apigw",
+      "label": "API Gateway HTTP API\napi.substratalapps.com",
+      "x": 760,
+      "y": 380,
+      "w": 260,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "l-api",
+      "label": "Lambda: api",
+      "x": 1100,
+      "y": 60,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "l-mcp",
+      "label": "Lambda: mcp",
+      "x": 1100,
+      "y": 230,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "l-stripe",
+      "label": "Lambda: stripe-webhook",
+      "x": 1100,
+      "y": 400,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "l-worker",
+      "label": "Lambda: webhook-worker",
+      "x": 1100,
+      "y": 570,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "l-jobs",
+      "label": "Lambda: jobs",
+      "x": 1100,
+      "y": 740,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "l-blog",
+      "label": "Lambda: blog-api /\nblog-worker / blog-jobs",
+      "x": 1100,
+      "y": 910,
+      "w": 240,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "sqs",
+      "label": "SQS queues",
+      "x": 760,
+      "y": 620,
+      "w": 260,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "eb",
+      "label": "EventBridge Scheduler",
+      "x": 760,
+      "y": 860,
+      "w": 260,
+      "h": 90,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "kms",
+      "label": "KMS",
+      "x": 1480,
+      "y": 60,
+      "w": 240,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "aurora",
+      "label": "Aurora Serverless v2\nPostgreSQL 16",
+      "x": 1480,
+      "y": 300,
+      "w": 240,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "ses",
+      "label": "SES",
+      "x": 1480,
+      "y": 540,
+      "w": 240,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "s3data",
+      "label": "S3: images, audit archive,\nexports, blog site",
+      "x": 1480,
+      "y": 780,
+      "w": 280,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "sm",
+      "label": "Secrets Manager",
+      "x": 1880,
+      "y": 60,
+      "w": 240,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "cw",
+      "label": "CloudWatch + Budgets",
+      "x": 1880,
+      "y": 1020,
+      "w": 240,
+      "h": 90,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "stripe",
+      "label": "Stripe",
+      "x": 2300,
+      "y": 60,
+      "w": 240,
+      "h": 90,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    },
+    {
+      "id": "pushprov",
+      "label": "APNs / FCM / Web Push",
+      "x": 2300,
+      "y": 240,
+      "w": 240,
+      "h": 90,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    },
+    {
+      "id": "docs",
+      "label": "docs.substratalapps.com\n(API spec site)",
+      "x": 2300,
+      "y": 560,
+      "w": 240,
+      "h": 90,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    }
+  ],
+  "edges": [
+    {
+      "from": "browser",
+      "to": "cf",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "cf",
+      "to": "s3web",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "cf",
+      "to": "bff",
+      "label": "/bff",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "browser",
+      "to": "apigw",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "native",
+      "to": "apigw",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "custapp",
+      "to": "apigw",
+      "label": "OAuth, REST",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "bff",
+      "to": "apigw",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "apigw",
+      "to": "l-api",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "apigw",
+      "to": "l-mcp",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "apigw",
+      "to": "l-stripe",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-api",
+      "to": "aurora",
+      "label": "Data API",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-stripe",
+      "to": "aurora",
+      "label": "Data API",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-worker",
+      "to": "aurora",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-jobs",
+      "to": "aurora",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-blog",
+      "to": "aurora",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-api",
+      "to": "kms",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-api",
+      "to": "sm",
+      "stroke": "#137C7A",
+      "dashed": true
+    },
+    {
+      "from": "l-api",
+      "to": "ses",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-api",
+      "to": "sqs",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "sqs",
+      "to": "l-worker",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "eb",
+      "to": "l-jobs",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "eb",
+      "to": "l-worker",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-jobs",
+      "to": "s3data",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-worker",
+      "to": "custhook",
+      "label": "signed POST",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-worker",
+      "to": "pushprov",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "stripe",
+      "to": "apigw",
+      "label": "webhook",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "l-jobs",
+      "to": "cw",
+      "stroke": "#137C7A",
+      "dashed": true
+    }
+  ],
+  "texts": [
+    {
+      "text": "End-user devices",
+      "x": -20,
+      "y": 0,
+      "fontSize": 18,
+      "stroke": "#E0457B"
+    },
+    {
+      "text": "Customer environments (external)",
+      "x": -20,
+      "y": 500,
+      "fontSize": 18,
+      "stroke": "#E0457B"
+    },
+    {
+      "text": "AWS: Hub web stack",
+      "x": 360,
+      "y": 0,
+      "fontSize": 18,
+      "stroke": "#8DBF2E"
+    },
+    {
+      "text": "AWS: Platform API stack (Terraform)",
+      "x": 740,
+      "y": 0,
+      "fontSize": 18,
+      "stroke": "#3D3BB8"
+    },
+    {
+      "text": "Third-party services",
+      "x": 2280,
+      "y": 0,
+      "fontSize": 18,
+      "stroke": "#C9A26A"
+    },
+    {
+      "text": "GitHub Pages",
+      "x": 2280,
+      "y": 500,
+      "fontSize": 18,
+      "stroke": "#137C7A"
+    }
+  ]
+}

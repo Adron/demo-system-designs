@@ -1,0 +1,280 @@
+{
+  "title": "Substratal: core Go domain types",
+  "nodes": [
+    {
+      "id": "principal",
+      "label": "Principal\n──────────────────────\nType, ID, UserID, SessionID\nPerms  set<string>\nKeyScope  string\nTestMode  bool\nIsUser() bool\nAppKey() string\nPlatformKey() bool",
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "user",
+      "label": "User (userRow)\n──────────────────────\nID, Email  string\nEmailVerified  bool\nStatus  string\nMFAEnabled  bool\nPlan  string\nPlanSources  []PlanSource",
+      "x": 440,
+      "y": 0,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "membership",
+      "label": "Membership\n──────────────────────\nUserID  string\nRole  string\nStatus  string",
+      "x": 880,
+      "y": 0,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "org",
+      "label": "Organization\n──────────────────────\nID, Name  string\nStatus  string\nMemberCount  int",
+      "x": 1320,
+      "y": 0,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#FCE4EE",
+      "stroke": "#E0457B"
+    },
+    {
+      "id": "apikey",
+      "label": "APIKey\n──────────────────────\nID, Scope  string\nPermissions  []string\nMode, IntendedUse  string\nRestrictDestructive  bool",
+      "x": 0,
+      "y": 330,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    },
+    {
+      "id": "tenant",
+      "label": "Tenant (tenantRow)\n──────────────────────\nID, OwnerType  string\nTier, Status  string",
+      "x": 440,
+      "y": 330,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "application",
+      "label": "Application (appRow)\n──────────────────────\nID, Slug, LaunchURL  string\nRedirectURIs  []string\nSettingsSchema  JSON\nPermissions  []AppPermission\nAvailableAppRoles  []string\nDefaultAppRole  string\nVisibility, AccessTier  string\nReviewStatus  string\nSelfRegistered, FirstParty  bool",
+      "x": 880,
+      "y": 330,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "subscription",
+      "label": "Subscription\n──────────────────────\nID, SubscriberType  string\nPlan, Status  string\nMemberScope  string",
+      "x": 1320,
+      "y": 330,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#EEF6DD",
+      "stroke": "#8DBF2E"
+    },
+    {
+      "id": "path",
+      "label": "access.Path\n──────────────────────\nEntitlementID  string\nSource, Status  string\nOrganizationID  string\nStartsAt, EndsAt  time\nMemberScope  string\nIsOrg() bool",
+      "x": 0,
+      "y": 700,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "resolver",
+      "label": "«package» access\n──────────────────────\nResolve(user, paths, now)\n  → Resolution\nAllowed(status, r) bool\nEffectivePermissions(\n  allowed, roles) []string",
+      "x": 440,
+      "y": 700,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "resolution",
+      "label": "access.Resolution\n──────────────────────\nStatus  string\nActiveVia  *Path",
+      "x": 880,
+      "y": 700,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "claims",
+      "label": "AppTokenClaims\n──────────────────────\nAud, Sub, Sid  string\nOrgID  string\nEntitlementStatus  string\nEffectivePermissions  []string\nPlan  string\nExp  int64",
+      "x": 1320,
+      "y": 700,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F3F3FA",
+      "stroke": "#137C7A"
+    },
+    {
+      "id": "role",
+      "label": "Role\n──────────────────────\nID, Name, Scope  string\nPermissions  []string\nSeed  bool",
+      "x": 0,
+      "y": 1010,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "assignment",
+      "label": "RoleAssignment\n──────────────────────\nUserID, RoleID  string\nApplicationID  string\nImplicit  bool",
+      "x": 440,
+      "y": 1010,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#E8E8F7",
+      "stroke": "#3D3BB8"
+    },
+    {
+      "id": "notification",
+      "label": "Notification\n──────────────────────\nID, UserID  string\nApplicationID  string\nSource, Category  string\nTitle, State  string",
+      "x": 880,
+      "y": 1010,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    },
+    {
+      "id": "deliverer",
+      "label": "webhooks.Deliverer\n──────────────────────\nDispatch(ctx, limit) int\nDeliverDue(ctx, limit) int\nDisableLongUnhealthy(ctx)\nRun(ctx) error",
+      "x": 1320,
+      "y": 1010,
+      "w": 320,
+      "align": "left",
+      "fontSize": 16,
+      "fill": "#F6EEDF",
+      "stroke": "#C9A26A"
+    }
+  ],
+  "edges": [
+    {
+      "from": "principal",
+      "to": "user",
+      "label": "authenticates as",
+      "stroke": "#137C7A",
+      "dashed": true
+    },
+    {
+      "from": "principal",
+      "to": "apikey",
+      "label": "or as",
+      "stroke": "#137C7A",
+      "dashed": true
+    },
+    {
+      "from": "user",
+      "to": "membership",
+      "label": "1 → 0..*",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "org",
+      "to": "membership",
+      "label": "1 → 0..*",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "tenant",
+      "to": "application",
+      "label": "1 → 0..* hosts",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "apikey",
+      "to": "application",
+      "label": "0..* → 0..1 scoped",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "user",
+      "to": "path",
+      "label": "1 → 0..* personal",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "application",
+      "to": "path",
+      "label": "1 → 0..*",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "subscription",
+      "to": "path",
+      "label": "1 → 0..* managed",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "resolver",
+      "to": "path",
+      "label": "reads",
+      "stroke": "#137C7A",
+      "dashed": true
+    },
+    {
+      "from": "resolver",
+      "to": "resolution",
+      "label": "produces",
+      "stroke": "#137C7A",
+      "dashed": true
+    },
+    {
+      "from": "claims",
+      "to": "resolution",
+      "label": "snapshot of",
+      "stroke": "#137C7A",
+      "dashed": true
+    },
+    {
+      "from": "role",
+      "to": "assignment",
+      "label": "1 → 0..*",
+      "stroke": "#137C7A"
+    },
+    {
+      "from": "resolver",
+      "to": "role",
+      "label": "app roles",
+      "stroke": "#137C7A",
+      "dashed": true
+    },
+    {
+      "from": "deliverer",
+      "to": "notification",
+      "label": "pushes",
+      "stroke": "#137C7A",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "title": "InterlinedList — core ERD (16 tables)",
+  "nodes": [
+    {
+      "id": "users",
+      "label": "users\n─────────────────────\nid  text PK\nsubstratal_user_id  text UK\nhandle  citext UK\ndisplay_name  text\nplan  text\nstanding  text\nemail_verified  boolean\ndeleted_at  timestamptz",
+      "x": 880,
+      "y": 0,
+      "w": 330,
+      "h": 260,
+      "fill": "#FCF1DC",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "follows",
+      "label": "follows\n─────────────────────\nfollower_id  text PK FK\nfollowee_id  text PK FK\nstatus  text\ncreated_at  timestamptz",
+      "x": 880,
+      "y": -340,
+      "w": 330,
+      "h": 172,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "messages",
+      "label": "messages\n─────────────────────\nid  text PK\nauthor_id  text FK\nparent_id  text FK\nroot_id  text FK\nkind  text\nvisibility  text\nstatus  text\ncontent  text\nscheduled_at  timestamptz\npublished_at  timestamptz",
+      "x": 0,
+      "y": 0,
+      "w": 330,
+      "h": 304,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "message_media",
+      "label": "message_media\n─────────────────────\nmessage_id  text PK FK\nmedia_id  text PK FK\nposition  smallint",
+      "x": 0,
+      "y": 450,
+      "w": 330,
+      "h": 150,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "media_assets",
+      "label": "media_assets\n─────────────────────\nid  text PK\nowner_id  text FK\nkind  text\nstatus  text\nvariants  jsonb\nis_private  boolean",
+      "x": 0,
+      "y": 720,
+      "w": 330,
+      "h": 216,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "syndication_jobs",
+      "label": "syndication_jobs\n─────────────────────\nid  text PK\nmessage_id  text FK\naccount_id  text FK\nop  text\nstatus  text\nexternal_url  text",
+      "x": 440,
+      "y": 450,
+      "w": 330,
+      "h": 216,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "connected_accounts",
+      "label": "connected_accounts\n─────────────────────\nid  text PK\nuser_id  text FK\nplatform  text\nexternal_id  text\nhealth  text",
+      "x": 440,
+      "y": 0,
+      "w": 330,
+      "h": 194,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "lists",
+      "label": "lists\n─────────────────────\nid  text PK\nowner_id  text FK\nparent_list_id  text FK\ntitle  text\nvisibility  text\nsource  text\nschema_version  integer",
+      "x": 880,
+      "y": 450,
+      "w": 330,
+      "h": 238,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "list_fields",
+      "label": "list_fields\n─────────────────────\nid  text PK\nlist_id  text FK\nkey  text\ntype  text\nrequired  boolean",
+      "x": 600,
+      "y": 900,
+      "w": 330,
+      "h": 194,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "list_rows",
+      "label": "list_rows\n─────────────────────\nid  text PK\nlist_id  text FK\ndata  jsonb\nposition  text\nversion  integer",
+      "x": 1020,
+      "y": 900,
+      "w": 330,
+      "h": 194,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "resource_grants",
+      "label": "resource_grants\n─────────────────────\nid  text PK\nresource_type  text\nresource_id  text FK*\nprincipal_type  text\nprincipal_id  text FK*\nrole  text",
+      "x": 1440,
+      "y": 900,
+      "w": 330,
+      "h": 216,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "documents",
+      "label": "documents\n─────────────────────\nid  text PK\nowner_id  text FK\ntitle  text\nydoc_state  bytea\nmarkdown  text\nversion  integer\nis_template  boolean",
+      "x": 1320,
+      "y": 450,
+      "w": 330,
+      "h": 238,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "document_updates",
+      "label": "document_updates\n─────────────────────\nid  bigserial PK\ndocument_id  text FK\nupdate  bytea\nactor_id  text",
+      "x": 1760,
+      "y": 450,
+      "w": 330,
+      "h": 172,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "dm_participants",
+      "label": "dm_participants\n─────────────────────\nconversation_id  text PK FK\nuser_id  text PK FK\nlast_read_message_id  text",
+      "x": 1320,
+      "y": 0,
+      "w": 330,
+      "h": 150,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "dm_conversations",
+      "label": "dm_conversations\n─────────────────────\nid  text PK\nkind  text\npair_key  text UK\nlast_message_at  timestamptz",
+      "x": 1760,
+      "y": 0,
+      "w": 330,
+      "h": 172,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "dm_messages",
+      "label": "dm_messages\n─────────────────────\nid  text PK\nconversation_id  text FK\nsender_id  text FK\nbody  text\nreactions  jsonb",
+      "x": 1760,
+      "y": -340,
+      "w": 330,
+      "h": 194,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    }
+  ],
+  "edges": [
+    {
+      "from": "users",
+      "to": "follows",
+      "label": "1 ── * (both sides)",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "users",
+      "to": "messages",
+      "label": "1 ── * authors",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "messages",
+      "to": "message_media",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "media_assets",
+      "to": "message_media",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "messages",
+      "to": "syndication_jobs",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "connected_accounts",
+      "to": "syndication_jobs",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "users",
+      "to": "connected_accounts",
+      "label": "0..1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "users",
+      "to": "lists",
+      "label": "0..1 ── * owns",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lists",
+      "to": "list_fields",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lists",
+      "to": "list_rows",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "lists",
+      "to": "resource_grants",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "documents",
+      "to": "resource_grants",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "users",
+      "to": "documents",
+      "label": "0..1 ── * owns",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "documents",
+      "to": "document_updates",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "users",
+      "to": "dm_participants",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "dm_conversations",
+      "to": "dm_participants",
+      "label": "1 ── 1..*",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "dm_conversations",
+      "to": "dm_messages",
+      "label": "1 ── *",
+      "stroke": "#0C2C3A"
+    }
+  ],
+  "texts": [
+    {
+      "text": "FK* = polymorphic reference (resource_type / principal_type), enforced in application code.\nSelf-references (messages.parent_id, lists.parent_list_id) and users → media_assets / dm_messages omitted for clarity.",
+      "x": 0,
+      "y": 1250,
+      "fontSize": 16,
+      "stroke": "#0C2C3A"
+    }
+  ],
+  "background": "#FFFFFF"
+}

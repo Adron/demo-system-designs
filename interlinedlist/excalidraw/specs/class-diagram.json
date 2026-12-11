@@ -1,0 +1,287 @@
+{
+  "title": "InterlinedList — core domain classes",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "User\n─────────────────\n+id: String\n+substratalUserId: String\n+handle: String\n+displayName: String\n+plan: Plan\n+standing: Standing\n+emailVerified: Boolean",
+      "x": 840,
+      "y": 0,
+      "w": 300,
+      "h": 238,
+      "fill": "#FCF1DC",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "caps",
+      "label": "Capabilities\n─────────────────\n+plan: Plan\n+standing: Standing\n+can: Map\n+denials: Map\n+limits: Limits\n+check(action): Decision",
+      "x": 1300,
+      "y": 0,
+      "w": 300,
+      "h": 216,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "msg",
+      "label": "Message\n─────────────────\n+id: String\n+kind: MessageKind\n+visibility: Visibility\n+status: MessageStatus\n+content: String\n+scheduledAt: DateTime\n+publish()\n+schedule(at)",
+      "x": 0,
+      "y": 420,
+      "w": 300,
+      "h": 260,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "media",
+      "label": "MediaAsset\n─────────────────\n+id: String\n+kind: MediaKind\n+status: MediaStatus\n+isPrivate: Boolean\n+altText: String",
+      "x": 0,
+      "y": 850,
+      "w": 300,
+      "h": 194,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "conn",
+      "label": "ConnectedAccount\n─────────────────\n+id: String\n+platform: Network\n+handle: String\n+health: Health",
+      "x": 420,
+      "y": 850,
+      "w": 300,
+      "h": 172,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "synd",
+      "label": "SyndicationJob\n─────────────────\n+id: String\n+op: Op\n+status: JobStatus\n+externalUrl: String",
+      "x": 420,
+      "y": 420,
+      "w": 300,
+      "h": 172,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "list",
+      "label": "List\n─────────────────\n+id: String\n+title: String\n+visibility: Visibility\n+source: Source\n+schemaVersion: Integer",
+      "x": 840,
+      "y": 420,
+      "w": 300,
+      "h": 194,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "field",
+      "label": "ListField\n─────────────────\n+key: String\n+type: FieldType\n+required: Boolean",
+      "x": 840,
+      "y": 850,
+      "w": 260,
+      "h": 150,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "row",
+      "label": "ListRow\n─────────────────\n+id: String\n+data: Json\n+position: String\n+version: Integer",
+      "x": 1180,
+      "y": 850,
+      "w": 260,
+      "h": 172,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "doc",
+      "label": "Document\n─────────────────\n+id: String\n+title: String\n+ydocState: Bytes\n+markdown: String\n+isTemplate: Boolean\n+applyUpdate(update)\n+compact()",
+      "x": 1300,
+      "y": 420,
+      "w": 300,
+      "h": 238,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "grant",
+      "label": "ResourceGrant\n─────────────────\n+resourceType: ResourceType\n+resourceId: String\n+principalType: PrincipalType\n+role: Role",
+      "x": 1560,
+      "y": 850,
+      "w": 320,
+      "h": 172,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "dmc",
+      "label": "DmConversation\n─────────────────\n+id: String\n+kind: String\n+lastMessageAt: DateTime",
+      "x": 1800,
+      "y": 0,
+      "w": 300,
+      "h": 150,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "dmm",
+      "label": "DmMessage\n─────────────────\n+id: String\n+body: String\n+reactions: Json",
+      "x": 1800,
+      "y": 420,
+      "w": 300,
+      "h": 150,
+      "fill": "#E3F1EA",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "role",
+      "label": "«enumeration»\nRole\n─────────────────\nviewer\ncommenter\neditor\nmanager",
+      "x": 2000,
+      "y": 850,
+      "w": 240,
+      "h": 194,
+      "fill": "#F1EADD",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    },
+    {
+      "id": "plan",
+      "label": "«enumeration»\nPlan\n─────────────────\nfree\nstandard",
+      "x": 840,
+      "y": -330,
+      "w": 240,
+      "h": 150,
+      "fill": "#F1EADD",
+      "stroke": "#184860",
+      "align": "left",
+      "fontSize": 16
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "msg",
+      "label": "1 ── * authors",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "user",
+      "to": "list",
+      "label": "1 ── * owns",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "user",
+      "to": "doc",
+      "label": "1 ── * owns",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "user",
+      "to": "conn",
+      "label": "1 ── * links",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "user",
+      "to": "caps",
+      "label": "evaluated by",
+      "dashed": true,
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "user",
+      "to": "plan",
+      "label": "uses",
+      "dashed": true,
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "msg",
+      "to": "media",
+      "label": "1 ◇── * attaches",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "msg",
+      "to": "synd",
+      "label": "1 ── * cross-posts",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "conn",
+      "to": "synd",
+      "label": "1 ── * targets",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "list",
+      "to": "field",
+      "label": "1 ◆── * schema",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "list",
+      "to": "row",
+      "label": "1 ◆── * rows",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "list",
+      "to": "grant",
+      "label": "1 ── * shared via",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "doc",
+      "to": "grant",
+      "label": "1 ── * shared via",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "grant",
+      "to": "role",
+      "label": "uses",
+      "dashed": true,
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "dmc",
+      "to": "dmm",
+      "label": "1 ◆── * contains",
+      "stroke": "#0C2C3A"
+    },
+    {
+      "from": "user",
+      "to": "dmc",
+      "label": "* ── * participates",
+      "stroke": "#0C2C3A"
+    }
+  ],
+  "background": "#FFFFFF"
+}

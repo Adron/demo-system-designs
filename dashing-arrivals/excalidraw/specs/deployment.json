@@ -1,0 +1,317 @@
+{
+  "title": "Dashing Arrivals — deployment",
+  "background": "#ffffff",
+  "nodes": [
+    {
+      "id": "zDev",
+      "label": " ",
+      "x": 0,
+      "y": 0,
+      "w": 440,
+      "h": 420,
+      "fill": "#eff6ff",
+      "stroke": "#93c5fd"
+    },
+    {
+      "id": "zGh",
+      "label": " ",
+      "x": 520,
+      "y": 0,
+      "w": 440,
+      "h": 420,
+      "fill": "#eff6ff",
+      "stroke": "#93c5fd"
+    },
+    {
+      "id": "zVercel",
+      "label": " ",
+      "x": 1040,
+      "y": 0,
+      "w": 460,
+      "h": 580,
+      "fill": "#eff6ff",
+      "stroke": "#93c5fd"
+    },
+    {
+      "id": "zClient",
+      "label": " ",
+      "x": 1040,
+      "y": 680,
+      "w": 460,
+      "h": 200,
+      "fill": "#eff6ff",
+      "stroke": "#93c5fd"
+    },
+    {
+      "id": "zExt",
+      "label": " ",
+      "x": 1580,
+      "y": 0,
+      "w": 420,
+      "h": 860,
+      "fill": "#f8fafc",
+      "stroke": "#64748b"
+    },
+    {
+      "id": "sRoutes",
+      "label": "npm run routes:build\nscripts/build-routes.mjs",
+      "x": 40,
+      "y": 70,
+      "w": 360,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "sShapes",
+      "label": "npm run routes:shapes\nscripts/build-route-shapes.mjs\n(simplify ~8 m, version hash)",
+      "x": 40,
+      "y": 260,
+      "w": 360,
+      "h": 110,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "repo",
+      "label": "GitHub repo\ndata/routes.json\npublic/data/route-shapes.json",
+      "x": 560,
+      "y": 70,
+      "w": 360,
+      "h": 110,
+      "fill": "#1e40af",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "ci",
+      "label": "GitHub Actions CI\nlint · typecheck · test · build",
+      "x": 560,
+      "y": 280,
+      "w": 360,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "build",
+      "label": "Vercel build\nnext build (no upstream calls)",
+      "x": 1080,
+      "y": 70,
+      "w": 380,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "cdn",
+      "label": "Vercel Edge / CDN\nstatic assets + s-maxage caching",
+      "x": 1080,
+      "y": 430,
+      "w": 380,
+      "h": 90,
+      "fill": "#2563eb",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "fn",
+      "label": "Serverless Functions\nNode.js runtime · region pdx1",
+      "x": 1080,
+      "y": 240,
+      "w": 380,
+      "h": 100,
+      "fill": "#1e40af",
+      "stroke": "#0f172a",
+      "textColor": "#ffffff",
+      "fontSize": 17
+    },
+    {
+      "id": "browser",
+      "label": "Browser\nMapLibre GL map + React UI",
+      "x": 1080,
+      "y": 740,
+      "w": 380,
+      "h": 90,
+      "fill": "#dbeafe",
+      "stroke": "#1e40af",
+      "fontSize": 17
+    },
+    {
+      "id": "oba",
+      "label": "OneBusAway Puget Sound\nGTFS-RT + REST",
+      "x": 1620,
+      "y": 70,
+      "w": 340,
+      "h": 90,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "wsdot",
+      "label": "WSDOT Ferries API",
+      "x": 1620,
+      "y": 240,
+      "w": 340,
+      "h": 80,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "sub",
+      "label": "Substratal Apps API",
+      "x": 1620,
+      "y": 400,
+      "w": 340,
+      "h": 80,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "redis",
+      "label": "Upstash Redis\n(Vercel Marketplace)",
+      "x": 1620,
+      "y": 560,
+      "w": 340,
+      "h": 90,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    },
+    {
+      "id": "ofm",
+      "label": "OpenFreeMap tiles",
+      "x": 1620,
+      "y": 740,
+      "w": 340,
+      "h": 80,
+      "fill": "#f1f5f9",
+      "stroke": "#64748b",
+      "fontSize": 17
+    }
+  ],
+  "edges": [
+    {
+      "from": "sRoutes",
+      "to": "sShapes",
+      "label": "routes.json feeds"
+    },
+    {
+      "from": "sRoutes",
+      "to": "repo",
+      "label": "commit"
+    },
+    {
+      "from": "sShapes",
+      "to": "repo",
+      "label": "commit"
+    },
+    {
+      "from": "repo",
+      "to": "ci",
+      "label": "push / PR"
+    },
+    {
+      "from": "repo",
+      "to": "build",
+      "label": "main → prod\nPR → preview"
+    },
+    {
+      "from": "build",
+      "to": "fn",
+      "label": "deploy functions + static"
+    },
+    {
+      "from": "cdn",
+      "to": "fn",
+      "label": "cache miss"
+    },
+    {
+      "from": "browser",
+      "to": "cdn",
+      "label": "HTTPS",
+      "stroke": "#2563eb"
+    },
+    {
+      "from": "browser",
+      "to": "ofm",
+      "label": "basemap",
+      "stroke": "#2563eb"
+    },
+    {
+      "from": "fn",
+      "to": "oba"
+    },
+    {
+      "from": "fn",
+      "to": "wsdot"
+    },
+    {
+      "from": "fn",
+      "to": "sub"
+    },
+    {
+      "from": "fn",
+      "to": "redis"
+    },
+    {
+      "from": "sub",
+      "to": "fn",
+      "label": "webhooks",
+      "dashed": true
+    }
+  ],
+  "texts": [
+    {
+      "text": "Developer workstation (build-time data)",
+      "x": 10,
+      "y": 20,
+      "fontSize": 16,
+      "stroke": "#1e40af"
+    },
+    {
+      "text": "GitHub",
+      "x": 530,
+      "y": 20,
+      "fontSize": 16,
+      "stroke": "#1e40af"
+    },
+    {
+      "text": "Vercel",
+      "x": 1050,
+      "y": 20,
+      "fontSize": 16,
+      "stroke": "#1e40af"
+    },
+    {
+      "text": "Client",
+      "x": 1050,
+      "y": 695,
+      "fontSize": 16,
+      "stroke": "#1e40af"
+    },
+    {
+      "text": "External services",
+      "x": 1590,
+      "y": 20,
+      "fontSize": 16,
+      "stroke": "#64748b"
+    },
+    {
+      "text": "Scripts also call OneBusAway routes-for-agency\nand stops-for-route (polylines) at data-build time.",
+      "x": 0,
+      "y": 450,
+      "fontSize": 14,
+      "stroke": "#64748b"
+    }
+  ]
+}

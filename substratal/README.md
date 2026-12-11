@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/logo.svg">
-    <img src="assets/logo.svg" alt="Substratal Apps" width="390">
+    <img src="assets/logo.svg" alt="Substratal Apps" width="140">
   </picture>
 </p>
 

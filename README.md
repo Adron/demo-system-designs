@@ -16,7 +16,7 @@ flowchart LR
 | | Project | Summary |
 |---|---|---|
 | <img src="interlinedlist/assets/logo.svg" alt="InterlinedList" width="48"> | **[InterlinedList](interlinedlist/)** | A time-series micro-blogging platform where structured lists and long-form documents live inside your stream. TypeScript monorepo: Next.js web/PWA, Hono API on AWS Lambda, PostgreSQL, realtime events, Yjs collaborative documents, plus native iOS and Windows clients. |
-| <img src="substratal/assets/logo.svg" alt="Substratal" width="96"> | **[Substratal](substratal/)** | The user, organization, access, settings and notification layer that application developers would otherwise build themselves. A Go API on AWS Lambda with PostgreSQL, a React + Vite hub with a BFF, an OpenAPI contract, webhooks and MCP for agents. |
+| <img src="substratal/assets/logo.svg" alt="Substratal" width="48"> | **[Substratal](substratal/)** | The user, organization, access, settings and notification layer that application developers would otherwise build themselves. A Go API on AWS Lambda with PostgreSQL, a React + Vite hub with a BFF, an OpenAPI contract, webhooks and MCP for agents. |
 | <img src="dashing-arrivals/assets/logo.svg" alt="Dashing Arrivals" width="48"> | **[Dashing Arrivals](dashing-arrivals/)** | Every bus, train and ferry in the Puget Sound region, live on one map. A Next.js app on Vercel with no database: committed route data, live feeds from OneBusAway and WSDOT Ferries, an optional Redis snapshot cache, and Substratal for optional accounts. |
 
 ## What's in each folder
